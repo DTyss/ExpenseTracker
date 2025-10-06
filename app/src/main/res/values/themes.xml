@@ -1,0 +1,16 @@
+<resources>
+    <style name="Theme.Expense" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#1E88E5</item>
+        <item name="colorPrimaryContainer">#1565C0</item>
+
+        <!-- Dùng các token M3 có sẵn -->
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorSurfaceVariant">#F2F4F7</item>
+        <item name="colorOutline">#DADFE3</item>
+        <item name="colorOnSurface">#222222</item>
+        <item name="colorOnSurfaceVariant">#777777</item>
+
+        <item name="android:statusBarColor">?attr/colorPrimaryContainer</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCats"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:padding="8dp"/>
+    <Button
+        android:id="@+id/btnAddCat" android:text="+"
+        android:layout_width="56dp" android:layout_height="56dp"
+        android:layout_gravity="bottom|end" android:layout_margin="16dp"/>
+</FrameLayout>

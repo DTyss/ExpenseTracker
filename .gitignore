@@ -1,0 +1,24 @@
+# Gradle
+.gradle/
+**/build/
+!*/src/**/build/ # giữ src
+/local.properties
+
+# Android Studio
+.idea/
+*.iml
+
+# NDK / CMake
+.cxx/
+.externalNativeBuild/
+
+# Outputs
+*.apk
+*.aab
+
+# Keystore
+*.keystore
+*.jks
+
+# Captures & misc
+captures/

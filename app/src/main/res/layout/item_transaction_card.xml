@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:padding="12dp"
+    android:layout_width="match_parent"
+    android:layout_height="72dp"
+    android:background="@drawable/bg_item_middle">
+
+    <FrameLayout
+        android:id="@+id/iconWrap"
+        android:layout_width="40dp" android:layout_height="40dp"
+        android:background="@drawable/bg_icon_circle_orange"
+        android:layout_centerVertical="true">
+        <ImageView
+            android:id="@+id/ivIcon"
+            android:layout_width="24dp" android:layout_height="24dp"
+            android:layout_gravity="center"
+            android:src="@android:drawable/ic_menu_crop"/>
+    </FrameLayout>
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_toRightOf="@id/iconWrap" android:layout_marginStart="16dp"
+        android:layout_centerVertical="true"
+        android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <TextView
+            android:id="@+id/tvTitle" android:text="Ăn uống"
+            android:textSize="16sp" android:textStyle="bold"
+            android:textColor="?attr/colorOnSurface"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView
+            android:id="@+id/tvNote" android:text="ghi chú"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvAmount" android:text="-80.000"
+        android:textStyle="bold" android:textSize="18sp"
+        android:layout_alignParentEnd="true" android:layout_centerVertical="true"
+        android:textColor="@color/amountExpense"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+</RelativeLayout>

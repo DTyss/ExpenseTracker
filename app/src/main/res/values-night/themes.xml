@@ -1,0 +1,15 @@
+<resources>
+    <style name="Theme.Expense" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#1565C0</item>
+        <item name="colorPrimaryContainer">#0D47A1</item>
+
+        <item name="colorSurface">#1E1E1E</item>
+        <item name="colorSurfaceVariant">#1A1F27</item>
+        <item name="colorOutline">#2A2F36</item>
+        <item name="colorOnSurface">#ECECEC</item>
+        <item name="colorOnSurfaceVariant">#A5A7AE</item>
+
+        <item name="android:statusBarColor">?attr/colorPrimaryContainer</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

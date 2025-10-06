@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_section_header_top"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="10dp"
+    android:paddingBottom="8dp"
+    android:layout_marginTop="14dp">
+
+    <!-- Ngày -->
+    <TextView
+        android:id="@+id/tvDate"
+        android:text="DD/MM/YYYY"
+        android:textStyle="bold"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="14sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <!-- Nhóm Tổng phụ (Chi tiêu / Thu nhập) bên phải -->
+    <LinearLayout
+        android:id="@+id/boxSummary"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_alignParentEnd="true">
+
+        <TextView
+            android:id="@+id/tvDayExpense"
+            android:text="Chi tiêu: -0"
+            android:textColor="@color/amountExpense"
+            android:textSize="13sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/tvSep"
+            android:text="   "
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/tvDayIncome"
+            android:text="Thu nhập: +0"
+            android:textColor="@color/amountIncome"
+            android:textSize="13sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+</RelativeLayout>
+
