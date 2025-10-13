@@ -133,9 +133,28 @@ public class TransactionDetailActivity extends AppCompatActivity {
 
         tvType.setText("income".equalsIgnoreCase(t.category_type) ? "Thu nhập" : "Chi tiêu");
 
-        tvDateTime.setText(formatDateTime(t.trans_date));   // “HH:mm, dd/MM/yyyy” – hiện tại chỉ có ngày → “—, dd/MM/yyyy”
+        tvDateTime.setText(formatDateTimeFlexible(t.trans_date));
         tvNote.setText(notEmpty(t.note) ? t.note : "");
     }
+
+    private String formatDateTimeFlexible(String iso) {
+        if (iso == null || iso.trim().isEmpty()) return "—";
+        // Thử định dạng DATETIME trước: yyyy-MM-dd HH:mm:ss
+        try {
+            java.text.SimpleDateFormat in = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US);
+            java.util.Date d = in.parse(iso.trim());
+            return new java.text.SimpleDateFormat("HH:mm, dd/MM/yyyy", java.util.Locale.getDefault()).format(d);
+        } catch (Exception ignored) { }
+        // Fallback: chỉ có ngày yyyy-MM-dd
+        try {
+            java.text.SimpleDateFormat in = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);
+            java.util.Date d = in.parse(iso.trim());
+            return new java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.getDefault()).format(d);
+        } catch (Exception e) {
+            return iso; // cuối cùng trả nguyên chuỗi nếu parse thất bại
+        }
+    }
+
 
     private boolean notEmpty(String s){ return s!=null && !s.trim().isEmpty(); }
 

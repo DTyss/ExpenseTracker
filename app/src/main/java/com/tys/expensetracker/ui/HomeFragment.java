@@ -95,7 +95,7 @@ public class HomeFragment extends Fragment {
             @Override public void onResponse(retrofit2.Call<Models.BaseRes<List<Models.Transaction>>> call,
                                              retrofit2.Response<Models.BaseRes<List<Models.Transaction>>> r) {
                 pendingCall = null;
-                if (!isAdded() || rv == null) return;                 // fragment đã tách
+                if (!isAdded() || rv == null) return;
                 if (!r.isSuccessful() || r.body()==null || !r.body().ok){ showEmpty(true); return; }
 
                 List<Models.Transaction> list = r.body().data;
@@ -117,7 +117,13 @@ public class HomeFragment extends Fragment {
                 });
                 java.util.LinkedHashMap<String, java.util.List<Models.Transaction>> byDate = new java.util.LinkedHashMap<>();
                 for (Models.Transaction t: list){
-                    String d = (t.trans_date==null || t.trans_date.isEmpty()) ? "(không ngày)" : t.trans_date;
+                    String d;
+                    if (t.trans_date == null || t.trans_date.isEmpty()) {
+                        d = "(không ngày)";
+                    } else {
+                        String s = t.trans_date.trim();
+                        d = s.length() >= 10 ? s.substring(0, 10) : s; // yyyy-MM-dd
+                    }
                     byDate.computeIfAbsent(d, k-> new java.util.ArrayList<>()).add(t);
                 }
 

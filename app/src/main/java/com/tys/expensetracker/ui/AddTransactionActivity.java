@@ -385,7 +385,10 @@ public class AddTransactionActivity extends AppCompatActivity {
         t.category_id = (int) selectedCatId;
         t.amount = amt;
         t.note = note;
-        t.trans_date = dateIso;
+        String date = tvDate.getText().toString().trim(); // yyyy-MM-dd
+        String time = tvTime.getText().toString().trim(); // HH:mm
+        String dateTimeIso = date + " " + (time.isEmpty() ? "00:00" : time) + ":00"; // yyyy-MM-dd HH:mm:00
+        t.trans_date = dateTimeIso;
 
         ApiService api = ApiClient.get(this).create(ApiService.class);
 
