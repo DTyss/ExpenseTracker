@@ -22,7 +22,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="SIGN IN"
+            android:text="ĐĂNG NHẬP"
             android:textSize="24sp"
             android:textStyle="bold"
             android:gravity="center"
@@ -33,7 +33,7 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Username"
+            android:hint="Tên đăng nhập"
             app:startIconDrawable="@drawable/ic_person_24">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etEmail"
@@ -46,7 +46,7 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Password"
+            android:hint="Mật khẩu"
             android:layout_marginTop="12dp"
             app:startIconDrawable="@drawable/ic_lock_24">
             <com.google.android.material.textfield.TextInputEditText
@@ -56,6 +56,18 @@
                 android:layout_height="wrap_content"/>
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Nút Login -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="ĐĂNG NHẬP"
+            android:textAllCaps="false"
+            android:backgroundTint="#000000"
+            android:textColor="#FFFFFF"
+            app:cornerRadius="8dp" />
+
         <!-- Link Register -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGoRegister"
@@ -63,7 +75,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Don't have an account? Register Here"
+            android:text="Chưa có tài khoản? Đăng ký"
             android:textAllCaps="false"
             android:textStyle="bold"
             android:textColor="?attr/colorPrimary"
@@ -73,18 +85,6 @@
             android:insetTop="0dp"
             android:insetBottom="0dp"
             android:layout_gravity="center_horizontal"/>
-
-        <!-- Nút Login -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLogin"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="LOGIN"
-            android:textAllCaps="false"
-            android:backgroundTint="#000000"
-            android:textColor="#FFFFFF"
-            app:cornerRadius="8dp" />
 
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,5 +1,7 @@
 package com.tys.expensetracker.ui;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -42,6 +44,13 @@ public class HomeFragment extends Fragment {
 
         rv.setLayoutManager(new LinearLayoutManager(getContext()));
         adapter = new HomeSectionAdapter(new java.util.ArrayList<>());
+        adapter.setOnItemClickListener(row -> {
+            if (!row.isHeader) {
+                Intent i = new Intent(requireContext(), TransactionDetailActivity.class);
+                i.putExtra("transaction_id", row.originId );
+                startActivity(i);
+            }
+        });
         rv.setAdapter(adapter);
 
         // Add decoration ONCE
@@ -49,10 +58,22 @@ public class HomeFragment extends Fragment {
         rv.addItemDecoration(spacingDeco);
 
         api = ApiClient.get(requireContext()).create(ApiService.class);
-        fab.setOnClickListener(x -> {/* mở dialog thêm giao dịch hoặc điều hướng */});
+        fab.setOnClickListener(view -> {
+            Intent i = new Intent(requireContext(), AddTransactionActivity.class);
+            i.putExtra(AddTransactionActivity.EXTRA_SHOW_PICKER, true);
+            startActivityForResult(i, 101);
+        });
 
         load(); // gọi lần đầu
         return v;
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 101 && resultCode == Activity.RESULT_OK) {
+            load(); // hoặc gọi lại hàm load() hiện có của bạn
+        }
     }
 
     @Override public void onResume(){ super.onResume(); load(); }
@@ -114,11 +135,14 @@ public class HomeFragment extends Fragment {
                     for (Models.Transaction t: e.getValue()){
                         UiRow it = new UiRow();
                         it.isHeader = false;
-                        it.title = (t.category_name!=null && !t.category_name.isEmpty()) ? t.category_name : ("#" + t.category_id);
+                        it.title = (t.category_name!=null && !t.category_name.isEmpty())
+                                ? t.category_name : ("#" + t.category_id);
                         it.note = t.note;
                         it.amount = "income".equalsIgnoreCase(t.category_type) ? t.amount : -Math.abs(t.amount);
                         it.categoryType = t.category_type;
-                        it.dateIso = e.getKey();
+
+                        it.originId = t.id;
+
                         rows.add(it);
                     }
                 }

@@ -39,8 +39,6 @@ public class MainActivity extends AppCompatActivity {
             int id = item.getItemId();
             if (id == R.id.nav_home) {
                 swap(new HomeFragment());
-            } else if (id == R.id.nav_trans) {
-                swap(new TransactionsFragment());
             } else if (id == R.id.nav_cats) {
                 swap(new CategoriesFragment());
             }

@@ -10,5 +10,5 @@ public class UiRow {
     public String categoryType; // "income"/"expense"
     public double dayIncome;   // header: tổng thu (>=0)
     public String dateIso; // yyyy-MM-dd cho nhóm ngày (header) & item thuộc nhóm đó
-
+    public long originId;
 }

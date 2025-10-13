@@ -1,6 +1,264 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-             android:layout_width="match_parent"
-             android:layout_height="match_parent">
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- HEADER (bg_home_header) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:background="@drawable/bg_home_header"
+        android:padding="16dp">
+
+        <!-- Nút back -->
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@android:color/transparent"
+            app:tint="@android:color/white"
+            app:srcCompat="@drawable/ic_arrow_back_24"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <!-- Icon tròn (bg_icon_circle) -->
+        <FrameLayout
+            android:id="@+id/iconCircle"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_icon_circle_orange"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginStart="8dp"
+            android:layout_marginBottom="8dp" />
+
+        <!-- Cột số tiền + biểu thức (tap để mở keypad) -->
+        <LinearLayout
+            android:id="@+id/amountArea"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="end"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:id="@+id/tvResult"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white" />
+
+            <TextView
+                android:id="@+id/tvExpression"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0="
+                android:textSize="14sp"
+                android:textColor="@android:color/white" />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    <!-- CARD thông tin: ngày/giờ/ghi chú (nằm dưới header) -->
+    <LinearLayout
+        android:id="@+id/infoCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@android:color/white"
+        android:padding="4dp"
+        android:translationZ="2dp"
+        android:elevation="2dp"
+        android:layout_margin="12dp"
+        app:layout_anchorGravity="top"
+        app:layout_dodgeInsetEdges="top"
+        app:layout_insetEdge="top"
+        app:layout_anchor="@id/header">
+
+        <!-- Ngày tháng -->
+        <LinearLayout
+            android:id="@+id/rowDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:gravity="center_vertical">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                app:tint="#888"
+                app:srcCompat="@drawable/ic_calendar_24"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ngày tháng"
+                android:textColor="#222"
+                android:layout_marginStart="12dp"
+                android:textSize="15sp"
+                android:layout_weight="1"/>
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hôm nay"
+                android:textColor="#000"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#eee"/>
+
+        <!-- Thời gian -->
+        <LinearLayout
+            android:id="@+id/rowTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:gravity="center_vertical">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                app:tint="#888"
+                app:srcCompat="@drawable/ic_time_24"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Thời gian"
+                android:textColor="#222"
+                android:layout_marginStart="12dp"
+                android:textSize="15sp"
+                android:layout_weight="1"/>
+            <TextView
+                android:id="@+id/tvTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="14:40"
+                android:textColor="#000"
+                android:textStyle="bold"/>
+        </LinearLayout>
+
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#eee"/>
+
+        <!-- Ghi chú -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:gravity="center_vertical">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                app:tint="#888"
+                app:srcCompat="@drawable/ic_edit_24"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ghi chú"
+                android:textColor="#222"
+                android:layout_marginStart="12dp"
+                android:textSize="15sp"/>
+            <EditText
+                android:id="@+id/etNote"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:background="@null"
+                android:hint="Nhập ghi chú"
+                android:textColorHint="#999"
+                android:textColor="#000"
+                android:padding="0dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Vùng trống (blank) -->
+    <FrameLayout
+        android:id="@+id/blankSpace"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="top"
+        android:layout_marginTop="240dp"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <!-- BOTTOM SHEET: header (handle + action) + keypad -->
+    <LinearLayout
+        android:id="@+id/bottomSheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@android:color/white"
+        app:behavior_hideable="false"
+        app:behavior_peekHeight="72dp"
+        app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior">
+
+        <!-- Header: handle + action button -->
+        <RelativeLayout
+            android:id="@+id/sheetHeader"
+            android:layout_width="match_parent"
+            android:layout_height="72dp">
+
+            <!-- Handle ở giữa -->
+            <View
+                android:id="@+id/handle"
+                android:layout_width="36dp"
+                android:layout_height="4dp"
+                android:layout_centerHorizontal="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/shape_bottomsheet_handle" />
+
+            <!-- Nút tròn bên phải (calc/check) -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fabAction"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="16dp"
+                app:backgroundTint="?attr/colorPrimary"
+                app:srcCompat="@drawable/ic_calculator_24" />
+        </RelativeLayout>
+
+        <!-- Keypad -->
+        <androidx.gridlayout.widget.GridLayout
+            android:id="@+id/gridPad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:columnCount="4"
+            android:padding="8dp">
+
+            <!-- Dùng MaterialButton để có ripple mặc định -->
+            <com.google.android.material.button.MaterialButton android:text="7" style="@style/CalcButton" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+            <com.google.android.material.button.MaterialButton android:text="8" style="@style/CalcButton" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+            <com.google.android.material.button.MaterialButton android:text="9" style="@style/CalcButton" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+            <com.google.android.material.button.MaterialButton android:text="÷" style="@style/CalcButtonAccent" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+
+            <com.google.android.material.button.MaterialButton android:text="4" style="@style/CalcButton" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+            <com.google.android.material.button.MaterialButton android:text="5" style="@style/CalcButton" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+            <com.google.android.material.button.MaterialButton android:text="6" style="@style/CalcButton" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+            <com.google.android.material.button.MaterialButton android:text="×" style="@style/CalcButtonAccent" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+
+            <com.google.android.material.button.MaterialButton android:text="1" style="@style/CalcButton" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+            <com.google.android.material.button.MaterialButton android:text="2" style="@style/CalcButton" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+            <com.google.android.material.button.MaterialButton android:text="3" style="@style/CalcButton" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+            <com.google.android.material.button.MaterialButton android:text="-" style="@style/CalcButtonAccent" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+
+            <com.google.android.material.button.MaterialButton android:text="," style="@style/CalcButton" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+            <com.google.android.material.button.MaterialButton android:text="0" style="@style/CalcButton" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+            <com.google.android.material.button.MaterialButton android:text="⌫" style="@style/CalcButtonAccent" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+            <com.google.android.material.button.MaterialButton android:text="+" style="@style/CalcButtonAccent" app:layout_rowWeight="1" app:layout_columnWeight="1"/>
+        </androidx.gridlayout.widget.GridLayout>
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -2,4 +2,9 @@
 <resources>
     <color name="amountExpense">#C62828</color>
     <color name="amountIncome">#1B5E20</color>
+    <color name="bgLight">#F9FAFB</color>
+    <color name="bgCard">#FFFFFF</color>
+    <color name="dividerLine">#E5E7EB</color>
+    <color name="textLabel">#444444</color>
+    <color name="textValue">#111111</color>
 </resources>
